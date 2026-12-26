@@ -5,6 +5,9 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    // GitHub Pages serves this repo under /Job-Portal-App/, so built asset
+    // URLs need that prefix there. Local dev and Vercel keep the root base.
+    base: process.env.GITHUB_PAGES === 'true' ? '/Job-Portal-App/' : '/',
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {
